@@ -1,0 +1,437 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+@import "./tokens.biv.css";
+
+/* Light Mode — warm ivory base, engraved gold with more saturation */
+:root {
+  --elevated-shadow: 0 4px 28px rgba(122, 86, 22, 0.1);
+  --ambient-glow: rgba(219, 180, 74, 0.2);
+  --ambient-accent-subtle: rgba(168, 114, 24, 0.07);
+  --ambient-accent-faint: rgba(168, 114, 24, 0.05);
+
+  /* Sticky header geometry (top-4 + h-16 + gap) */
+  --header-sticky-top: 1rem;
+  --header-bar-height: 4rem;
+  --header-offset: calc(var(--header-sticky-top) + var(--header-bar-height) + 0.5rem);
+  --scroll-anchor-offset: var(--header-offset);
+  --cookie-banner-space: clamp(5rem, 3.5rem + 4vw, 7.5rem);
+
+  /* Fluid typography */
+  --text-display: clamp(1.875rem, 1.1rem + 2.8vw, 3.75rem);
+  --text-page-title: clamp(1.75rem, 1rem + 2.2vw, 3rem);
+  --text-section: clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
+  --text-card-title: clamp(1.125rem, 0.95rem + 0.6vw, 1.5rem);
+  --text-lead: clamp(1rem, 0.92rem + 0.35vw, 1.25rem);
+
+  /* Fluid spacing */
+  --space-section-y: clamp(2.5rem, 1.25rem + 4vw, 6rem);
+  --space-section-y-hero: clamp(3rem, 1.5rem + 5vw, 7rem);
+  --space-section-y-compact: clamp(2.5rem, 1.25rem + 3vw, 4rem);
+  --space-section-header: clamp(1.5rem, 0.75rem + 2.5vw, 3rem);
+  --space-card: clamp(1rem, 0.75rem + 0.75vw, 2rem);
+  --space-stack-lg: clamp(2rem, 1rem + 3vw, 5rem);
+  --space-grid: 1.5rem;
+  --space-grid-md: 1.25rem;
+  --space-grid-sm: 1rem;
+  --space-grid-lg: 3rem;
+  --space-bento-gap: 0.75rem;
+  --space-bento-gap-sm: 0.875rem;
+
+  --on-gold: #0c0c0e;
+
+  /* Layout & component sizes */
+  --size-hero-mark: min(5.5rem, 22vw);
+  --size-marketplace-slot: min(11.25rem, 100%);
+  --min-h-bento-sm: clamp(7.5rem, 32vw, 9.25rem);
+  --min-h-bento-sm-md: clamp(8rem, 34vw, 10rem);
+  --min-h-bento-md-sm: clamp(11rem, 38vw, 13.75rem);
+  --min-h-bento-md: clamp(13rem, 42vw, 16.25rem);
+  --min-h-bento-lg: clamp(16rem, 48vw, 21.25rem);
+  --min-h-bento-xl: clamp(10rem, 36vw, 12.5rem);
+  --min-h-bento-xl-sm: clamp(11rem, 38vw, 13.75rem);
+  --min-h-bento-hero: clamp(14rem, 44vw, 17.5rem);
+  --min-h-map: clamp(16rem, 50vw, 26.25rem);
+  --max-h-map: 32rem;
+
+  /* Typography */
+  --text-label: clamp(0.6875rem, 0.6rem + 0.2vw, 0.75rem);
+  --tracking-label: 0.2em;
+  --text-eyebrow: 0.75rem;
+  --text-body: 0.875rem;
+  --text-body-lg: 1rem;
+  --tracking-eyebrow: 0.1em;
+  --tracking-eyebrow-wide: 0.05em;
+  --text-bento-featured: clamp(1.5rem, 0.9rem + 2.5vw, 3rem);
+  --text-bento-value-md: clamp(1.25rem, 0.85rem + 1.5vw, 1.875rem);
+
+  /* Layer stack */
+  --z-raised: 10;
+  --z-sticky-subnav: 30;
+  --z-overlay: 40;
+  --z-header: 50;
+   --z-mobile-menu: 60;
+
+  /* Status */
+  --status-open: #10b981;
+
+  /* Gold shadows & glows */
+  --shadow-gold-glow: 0 0 8px rgba(230, 185, 77, 0.3);
+  --shadow-gold-glow-light: 0 0 6px rgba(168, 114, 24, 0.45);
+  --shadow-gold-mark: 0 2px 12px rgba(230, 185, 77, 0.45);
+  --shadow-gold-hero: 0 4px 24px rgba(230, 185, 77, 0.35);
+  --shadow-gold-icon: 0 4px 14px rgba(230, 185, 77, 0.25);
+  --shadow-gold-hover: 0 0 14px rgba(230, 185, 77, 0.45);
+  --shadow-gold-button: 0 8px 24px rgba(230, 185, 77, 0.3);
+  --shadow-gold-button-hover: 0 10px 34px rgba(230, 185, 77, 0.5);
+  --shadow-gold-card-hover: 0 0 28px rgba(230, 185, 77, 0.22);
+  --shadow-gold-card-hover-light: 0 8px 32px rgba(168, 114, 24, 0.18);
+  --shadow-status-open: 0 0 8px rgba(16, 185, 129, 0.65);
+
+  --glass-highlight: rgba(255, 255, 255, 0.55);
+  --glass-highlight-hover: rgba(255, 255, 255, 0.65);
+  --border-width-glass: 1px;
+  --transition-theme: 0.3s ease;
+
+  --filter-drop-shadow-gold-glow: drop-shadow(var(--shadow-gold-glow));
+  --filter-drop-shadow-gold-glow-light: drop-shadow(var(--shadow-gold-glow-light));
+  --filter-drop-shadow-gold-mark: drop-shadow(var(--shadow-gold-mark));
+  --filter-drop-shadow-gold-hero: drop-shadow(var(--shadow-gold-hero));
+  --filter-drop-shadow-gold-hover: drop-shadow(var(--shadow-gold-hover));
+}
+
+/* Dark Mode — layout/shadow overrides (colors in tokens.biv.css) */
+.dark {
+  --elevated-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  --ambient-glow: rgba(230, 185, 77, 0.15);
+}
+
+@theme inline {
+  /* Canonical semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-gold: var(--gold);
+  --color-gold-muted: var(--gold-muted);
+  --color-gold-from: var(--gold-grad-from);
+  --color-gold-via: var(--gold-grad-via);
+  --color-gold-to: var(--gold-grad-to);
+  --color-muted: var(--muted-foreground);
+  --color-on-gold: var(--on-gold);
+  --color-light: var(--background);
+  --color-status-open: var(--status-open);
+
+  /* Legacy aliases — use canonical names in new code */
+  --color-accent-gold: var(--gold);
+  --color-accent-gold-muted: var(--gold-muted);
+  --color-slate: var(--muted-foreground);
+  --color-gold-primary: var(--gold-grad-via);
+  --color-gold-light: var(--gold-grad-to);
+  --color-gold-dark: var(--gold-grad-from);
+  --color-dark: var(--on-gold);
+  --color-bg-card: var(--card);
+
+  --font-heading: var(--font-manrope);
+  --font-sans: var(--font-manrope);
+
+  --text-label: var(--text-label);
+  --text-label--line-height: 1.25;
+  --text-eyebrow: var(--text-eyebrow);
+  --text-eyebrow--line-height: 1.25;
+  --text-eyebrow-wide: var(--text-eyebrow);
+  --text-eyebrow-wide--line-height: 1.5;
+  --text-body: var(--text-body);
+  --text-body--line-height: 1.5;
+  --text-body-lg: var(--text-body-lg);
+  --text-body-lg--line-height: 1.5;
+  --text-display: var(--text-display);
+  --text-display--line-height: 1.1;
+  --text-page-title: var(--text-page-title);
+  --text-page-title--line-height: 1.15;
+  --text-section: var(--text-section);
+  --text-section--line-height: 1.2;
+  --text-card-title: var(--text-card-title);
+  --text-card-title--line-height: 1.35;
+  --text-lead: var(--text-lead);
+  --text-lead--line-height: 1.6;
+  --text-bento-featured: var(--text-bento-featured);
+  --text-bento-featured--line-height: 1;
+  --text-bento-value-md: var(--text-bento-value-md);
+  --text-bento-value-md--line-height: 1;
+
+  --spacing-section-y: var(--space-section-y);
+  --spacing-section-y-hero: var(--space-section-y-hero);
+  --spacing-section-y-compact: var(--space-section-y-compact);
+  --spacing-section-header: var(--space-section-header);
+  --spacing-card: var(--space-card);
+  --spacing-stack-lg: var(--space-stack-lg);
+  --spacing-grid: var(--space-grid);
+  --spacing-grid-md: var(--space-grid-md);
+  --spacing-grid-sm: var(--space-grid-sm);
+  --spacing-grid-lg: var(--space-grid-lg);
+  --spacing-bento-gap: var(--space-bento-gap);
+  --spacing-bento-gap-sm: var(--space-bento-gap-sm);
+
+  --tracking-label: var(--tracking-label);
+  --tracking-eyebrow: var(--tracking-eyebrow);
+  --tracking-eyebrow-wide: var(--tracking-eyebrow-wide);
+
+  --min-height-bento-sm: var(--min-h-bento-sm);
+  --min-height-bento-sm-md: var(--min-h-bento-sm-md);
+  --min-height-bento-md-sm: var(--min-h-bento-md-sm);
+  --min-height-bento-md: var(--min-h-bento-md);
+  --min-height-bento-lg: var(--min-h-bento-lg);
+  --min-height-bento-xl: var(--min-h-bento-xl);
+  --min-height-bento-xl-sm: var(--min-h-bento-xl-sm);
+  --min-height-bento-hero: var(--min-h-bento-hero);
+  --min-height-map: var(--min-h-map);
+  --max-height-map: var(--max-h-map);
+
+  --spacing-header-offset: var(--header-offset);
+  --spacing-scroll-anchor: var(--scroll-anchor-offset);
+
+  --max-width-marketplace: var(--size-marketplace-slot);
+
+  --shadow-gold-icon: var(--shadow-gold-icon);
+  --shadow-status-open: var(--shadow-status-open);
+
+--z-index-raised: var(--z-raised);
+   --z-index-sticky-subnav: var(--z-sticky-subnav);
+   --z-index-overlay: var(--z-overlay);
+   --z-index-header: var(--z-header);
+   --z-index-mobile-menu: var(--z-mobile-menu);
+}
+
+/* Theme-aware color transitions — scoped, not on every element */
+html,
+body,
+.glass,
+.glass-card,
+.btn-gold,
+a,
+button,
+input,
+textarea,
+select {
+  transition:
+    background-color var(--transition-theme),
+    color var(--transition-theme),
+    border-color var(--transition-theme);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), sans-serif;
+  overflow-x: hidden;
+}
+
+body[data-cookie-banner] main {
+  padding-bottom: var(--cookie-banner-space);
+}
+
+/* Warm gold ambient light — light theme only */
+html:not(.dark) body {
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -25%, var(--ambient-glow), transparent 58%),
+    radial-gradient(ellipse 45% 35% at 100% 10%, var(--ambient-accent-subtle), transparent),
+    radial-gradient(ellipse 40% 30% at 0% 85%, var(--ambient-accent-faint), transparent);
+}
+
+html.dark body {
+  background-image: none;
+}
+
+/* ===== Liquid Glass design utilities =====
+   Standard backdrop-filter only — no JS, keeps loads fast. */
+@layer components {
+  /* Single source of truth for section width + horizontal gutters */
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 2xl:max-w-screen-xl;
+  }
+
+  .section-y {
+    padding-top: var(--space-section-y);
+    padding-bottom: var(--space-section-y);
+  }
+
+  .section-y-hero {
+    padding-top: var(--space-section-y-hero);
+    padding-bottom: var(--space-section-y-hero);
+  }
+
+  .section-y-compact {
+    padding-top: var(--space-section-y-compact);
+    padding-bottom: var(--space-section-y-compact);
+  }
+
+  .card-p {
+    padding: var(--space-card);
+  }
+
+  .scroll-anchor-offset {
+    scroll-margin-top: var(--scroll-anchor-offset);
+  }
+
+  /* Frosted panel — used for plaques, banners, small surfaces */
+  .glass {
+    border: 1px solid var(--glass-border);
+    background-color: var(--glass-fill);
+    box-shadow: var(--elevated-shadow);
+    @apply backdrop-blur-md;
+  }
+
+  /* Glass card with gradient fill + gold-tinted border light */
+  .glass-card {
+    border: 1px solid var(--glass-border);
+    border-top-color: var(--glass-border-strong);
+    border-left-color: var(--glass-border-strong);
+    background: linear-gradient(
+      135deg,
+      var(--glass-shine) 0%,
+      var(--glass-fill) 45%,
+      transparent 100%
+    );
+    box-shadow: var(--elevated-shadow);
+    @apply backdrop-blur-md;
+  }
+
+  /* Primary "liquid gold" button: metallic gradient + gold glow */
+  .btn-gold {
+    @apply font-bold text-on-gold transition-all duration-300;
+    background-image: linear-gradient(
+      135deg,
+      var(--gold-grad-from) 0%,
+      var(--gold-grad-via) 50%,
+      var(--gold-grad-to) 100%
+    );
+    box-shadow:
+      var(--shadow-gold-button),
+      inset 0 1px 1px var(--glass-highlight);
+  }
+
+  .btn-gold:hover {
+    box-shadow:
+      var(--shadow-gold-button-hover),
+      inset 0 1px 1px var(--glass-highlight-hover);
+    filter: brightness(1.06);
+  }
+}
+
+@layer utilities {
+  /* The signature liquid-gold gradient fill (buttons, badges) */
+  .bg-liquid-gold {
+    background-image: linear-gradient(
+      135deg,
+      var(--gold-grad-from) 0%,
+      var(--gold-grad-via) 50%,
+      var(--gold-grad-to) 100%
+    );
+  }
+
+  /* Volumetric metallic gold text — theme-aware stops */
+  .text-liquid-gold {
+    background-image: linear-gradient(
+      to top right,
+      var(--gold-grad-from),
+      var(--gold-grad-via) 55%,
+      var(--gold-grad-to)
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Soft outer gold glow for active buttons & icons */
+  .gold-glow {
+    filter: var(--filter-drop-shadow-gold-glow);
+  }
+
+  html:not(.dark) .gold-glow {
+    filter: var(--filter-drop-shadow-gold-glow-light);
+  }
+
+  .drop-shadow-gold-mark {
+    filter: var(--filter-drop-shadow-gold-mark);
+  }
+
+  .drop-shadow-gold-hero {
+    filter: var(--filter-drop-shadow-gold-hero);
+  }
+
+  .drop-shadow-gold-hover {
+    filter: var(--filter-drop-shadow-gold-hover);
+  }
+
+  .shadow-gold-icon {
+    box-shadow: var(--shadow-gold-icon);
+  }
+
+  .shadow-gold-hover {
+    box-shadow: var(--shadow-gold-hover);
+  }
+
+  .marketplace-logo-glow {
+    filter: none;
+  }
+
+  .group:hover .marketplace-logo-glow {
+    filter: var(--filter-drop-shadow-gold-hover);
+  }
+
+  html:not(.dark) .marketplace-logo-glow {
+    filter: var(--filter-drop-shadow-gold-glow-light);
+  }
+
+  .shadow-status-open {
+    box-shadow: var(--shadow-status-open);
+  }
+
+  /* Hide scrollbar (used for horizontal tag filters) */
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Liquid Glass cards: thin border + glowing gold gradient edge on hover */
+.glass-card {
+  position: relative;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: var(--border-width-glass);
+  background: linear-gradient(
+    135deg,
+    var(--gold-grad-from),
+    var(--gold-grad-via),
+    var(--gold-grad-to)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--transition-theme);
+  pointer-events: none;
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+.glass-card:hover {
+  box-shadow: var(--shadow-gold-card-hover);
+}
+
+html:not(.dark) .glass-card:hover {
+  box-shadow: var(--shadow-gold-card-hover-light);
+}

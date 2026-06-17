@@ -1,0 +1,94 @@
+/**
+ * BIV — design tokens (canonical + legacy bridge).
+ *
+ * Canonical: --color-* / --shadow-* / --z-*
+ * Bridge: --background, --gold, --accent, … (Tailwind + existing components)
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ── Backgrounds ── */
+  --color-bg-page: #f7f3eb;
+  --color-bg-surface: #fffcf7;
+  --color-fg-on-gold: #0c0c0e;
+
+  /* ── Brand & gold ── */
+  --color-brand: #a87218;
+  --color-gold: #b8862a;
+  --color-gold-muted: rgba(168, 114, 24, 0.16);
+  --color-gold-dark: #7a5616;
+  --color-gold-light: #dbb44a;
+
+  /* ── Text ── */
+  --color-fg: #121110;
+  --color-fg-muted: #5a5348;
+
+  /* ── Glass ── */
+  --color-glass-fill: rgba(255, 252, 247, 0.82);
+  --color-glass-shine: rgba(255, 255, 255, 0.95);
+  --color-glass-border: rgba(168, 114, 24, 0.22);
+  --color-glass-border-strong: rgba(168, 114, 24, 0.32);
+
+  /* ── Status ── */
+  --color-status-open: #10b981;
+
+  /* ── Z-index ── */
+  --z-raised: 10;
+  --z-sticky-subnav: 30;
+  --z-overlay: 40;
+  --z-header: 50;
+
+  /* ── Legacy bridge (deprecated) ── */
+  --background: var(--color-bg-page);
+  --foreground: var(--color-fg);
+  --card: var(--color-bg-surface);
+  --accent: var(--color-brand);
+  --gold: var(--color-gold);
+  --gold-muted: var(--color-gold-muted);
+  --gold-grad-from: var(--color-gold-dark);
+  --gold-grad-via: var(--color-gold);
+  --gold-grad-to: var(--color-gold-light);
+  --muted-foreground: var(--color-fg-muted);
+  --glass-fill: var(--color-glass-fill);
+  --glass-shine: var(--color-glass-shine);
+  --glass-border: var(--color-glass-border);
+  --glass-border-strong: var(--color-glass-border-strong);
+  --status-open: var(--color-status-open);
+  --on-gold: var(--color-fg-on-gold);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --color-bg-page: #0c0c0e;
+  --color-bg-surface: #161618;
+  --color-brand: #e6b94d;
+  --color-gold: #e6b94d;
+  --color-gold-muted: rgba(230, 185, 77, 0.12);
+  --color-gold-dark: #966b23;
+  --color-gold-light: #fff1b5;
+  --color-fg: #ffffff;
+  --color-fg-muted: #94a3b8;
+  --color-glass-fill: rgba(255, 255, 255, 0.05);
+  --color-glass-shine: rgba(255, 255, 255, 0.1);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+  --color-glass-border-strong: rgba(255, 255, 255, 0.2);
+}
+
+.dark {
+  --background: var(--color-bg-page);
+  --foreground: var(--color-fg);
+  --card: var(--color-bg-surface);
+  --accent: var(--color-brand);
+  --gold: var(--color-gold);
+  --gold-muted: var(--color-gold-muted);
+  --gold-grad-from: var(--color-gold-dark);
+  --gold-grad-via: var(--color-gold);
+  --gold-grad-to: var(--color-gold-light);
+  --muted-foreground: var(--color-fg-muted);
+  --glass-fill: var(--color-glass-fill);
+  --glass-shine: var(--color-glass-shine);
+  --glass-border: var(--color-glass-border);
+  --glass-border-strong: var(--color-glass-border-strong);
+}

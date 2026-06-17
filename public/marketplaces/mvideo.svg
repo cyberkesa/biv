@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 48" fill="none" role="img" aria-label="М.Видео">
+  <defs>
+    <linearGradient id="mvideo-gold" x1="160" y1="6" x2="160" y2="42" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF1B5" />
+      <stop offset="0.35" stop-color="#E6B94D" />
+      <stop offset="1" stop-color="#7A5616" />
+    </linearGradient>
+  </defs>
+  <text
+    x="160"
+    y="32"
+    text-anchor="middle"
+    font-family="Manrope, Arial, Helvetica, sans-serif"
+    font-size="21"
+    font-weight="800"
+    fill="url(#mvideo-gold)"
+    letter-spacing="0.02em"
+  >.845></text>
+</svg>
