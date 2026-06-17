@@ -4,13 +4,13 @@ import {
   type PriceSection,
 } from "@/lib/pricing";
 import * as Icons from "lucide-react";
-import { Info } from "lucide-react";
+import { Info, type LucideIcon } from "lucide-react";
 
 type IconName = keyof typeof Icons;
 
 function getIcon(iconName?: string) {
   if (!iconName) return null;
-  const Icon = Icons[iconName as IconName];
+  const Icon = Icons[iconName as IconName] as LucideIcon | undefined;
   return Icon ? <Icon size={16} /> : null;
 }
 
