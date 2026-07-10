@@ -1,27 +1,34 @@
-name: Trigger server deploy
+name: CI
 
-# GitHub cannot reach the server directly (inbound IPs are firewalled),
-# so instead of pushing, we send an outbound webhook that the server listens
-# for. The server then pulls this repo itself via deploy.sh.
+# NOTE: GitHub cannot reach the server directly (inbound IPs are firewalled),
+# so automated deploy from CI is disabled. Deployment is done manually on the
+# server by running ./deploy.sh (which pulls this repo and rebuilds).
+# This workflow just validates that the project builds on every push.
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
 concurrency:
-  group: deploy-webhook
+  group: ci
   cancel-in-progress: true
 
 jobs:
-  notify-server:
+  build-check:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping server webhook
-        run: |
-          curl -fsS -m 20 \
-            -X POST \
-            -H "Content-Type: application/json" \
-            -H "X-Deploy-Token: ${{ secrets.DEPLOY_TOKEN }}" \
-            "${{ secrets.DEPLOY_WEBHOOK_URL }}" \
-            -d '{"ref":"${{ github.ref }}","sha":"${{ github.sha }}"}'
-          echo "Webhook delivered -> server will pull & rebuild."
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
