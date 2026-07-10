@@ -8,7 +8,7 @@
 #   PORT=8080 ./deploy.sh       # custom port
 #   REPO=https://...git ./deploy.sh   # custom repo
 #
-# Requirements on the server: git, node (18.18+/20+), npm.
+# Requirements on the server: git, node (18.18+/20+), npm, pm2 (npm i -g pm2).
 
 set -euo pipefail
 
@@ -48,18 +48,22 @@ npm ci
 echo "==> Building"
 npm run build
 
-# 4. Stop previous instance
-echo "==> Stopping previous instance (if any)"
-pkill -f "next start" || true
-pkill -f "node server.js" || true
-sleep 1
+# 4. Start / restart via pm2 (survives crashes & reboots, no nohup needed)
+echo "==> (Re)starting app via pm2 on port $APP_PORT"
+export HOSTNAME=0.0.0.0
+export PORT="$APP_PORT"
 
-# 5. Start
-echo "==> Starting app on port $APP_PORT"
-HOSTNAME=0.0.0.0 PORT="$APP_PORT" nohup npm run start -- -p "$APP_PORT" > biv.log 2>&1 &
+if pm2 describe biv >/dev/null 2>&1; then
+  pm2 restart biv --update-env
+else
+  pm2 start npm --name biv -- start -- -p "$APP_PORT"
+  pm2 save
+fi
 
-# 6. Wait and report
+# 5. Wait and report
 sleep 4
-echo "==> biv.log (tail):"
-tail -n 15 biv.log || true
+echo "==> pm2 status:"
+pm2 status biv || true
+echo "==> App log (tail):"
+pm2 logs biv --lines 15 --nostream || true
 echo "==> Deploy finished. App should be on http://0.0.0.0:$APP_PORT"
