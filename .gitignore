@@ -39,5 +39,10 @@ yarn-error.log*
 # local lead submissions
 .data/
 
+# local deploy artifacts (CI builds its own)
+/deploy/
+biv-deploy.tar.gz
+next-shim.cjs
+
 *.tsbuildinfo
 next-env.d.ts

@@ -1,0 +1,87 @@
+name: Deploy to server
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+env:
+  # Where standalone build artifacts live on the server
+  SERVER_PATH: ${{ secrets.SERVER_PATH || '/root/biv' }}
+  # Port the app listens on
+  APP_PORT: "3000"
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (standalone, linux)
+        run: npm run build
+        env:
+          # Force linux platform binaries for sharp etc.
+          npm_config_os: linux
+          npm_config_cpu: x64
+          npm_config_libc: glibc
+
+      - name: Package standalone build
+        run: |
+          mkdir -p deploy/biv
+          cp -r .next/standalone/. deploy/biv/
+          cp -r .next/static deploy/biv/.next/static
+          [ -d public ] && cp -r public deploy/biv/public
+          tar -czf biv-deploy.tar.gz -C deploy biv
+
+      - name: Upload via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          password: ${{ secrets.SERVER_PASS }}
+          local-dir: ./
+          server-dir: ${{ secrets.FTP_DIR || '/' }}
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/node_modules/**
+            **/.next/!(standalone)/**
+            deploy/**
+
+      - name: Extract & restart on server (SSH)
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          password: ${{ secrets.SERVER_PASS }}
+          port: 22
+          script: |
+            set -e
+            cd "${{ secrets.SERVER_PATH || '/root/biv' }}"
+            # Pull the uploaded archive (FTP-Deploy uploads tracked files; ensure tarball present)
+            if [ -f biv-deploy.tar.gz ]; then
+              tar -xzf biv-deploy.tar.gz
+              rm -f biv-deploy.tar.gz
+            fi
+            # Stop any running instance
+            pkill -f "node server.js" || true
+            sleep 1
+            cd biv
+            HOSTNAME=0.0.0.0 PORT=$APP_PORT nohup node server.js > biv.log 2>&1 &
+            sleep 3
+            echo "--- biv.log ---"
+            tail -n 15 biv.log
