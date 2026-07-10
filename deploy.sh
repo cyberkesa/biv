@@ -49,15 +49,18 @@ echo "==> Building"
 npm run build
 
 # 4. Start / restart via pm2 (survives crashes & reboots, no nohup needed)
-echo "==> (Re)starting app via pm2 on port $APP_PORT"
+# Uses the standalone server (.next/standalone/server.js) — not `next start`,
+# which is incompatible with output: "standalone".
+echo "==> (Re)starting standalone app via pm2 on port $APP_PORT"
 export HOSTNAME=0.0.0.0
 export PORT="$APP_PORT"
+STANDALONE="$DEPLOY_DIR/.next/standalone/server.js"
 
 if pm2 describe biv >/dev/null 2>&1; then
   pm2 restart biv --update-env
 else
-  pm2 start npm --name biv -- start -- -p "$APP_PORT"
-  pm2 save
+  pm2 start "$STANDALONE" --name biv -- \
+    && pm2 save
 fi
 
 # 5. Wait and report
